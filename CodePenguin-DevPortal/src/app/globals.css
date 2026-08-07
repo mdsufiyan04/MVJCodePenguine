@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #1a1f2e;
+  --color-secondary: #1e2436;
+  
+  --color-primary: #5B9FED;
+  --color-primary-hover: color-mix(in srgb, #5B9FED, white 10%);
+  
+  --color-danger: #ef4444;
+  --color-danger-hover: color-mix(in srgb, #ef4444, black 10%);
+  
+  --color-neutral: rgba(255, 255, 255, 0.05);
+  --color-neutral-border: rgba(255, 255, 255, 0.08);
+
+  --color-heading: #e8ecf4;
+  --color-body: #cbd5e1;
+  --color-text-secondary: #8b95a8;
+  --color-table-label: #94a3b8;
+  
+  --color-glass-bg: rgba(36, 43, 61, 0.75);
+  --color-glass-border: rgba(255, 255, 255, 0.08);
+  
+  --color-sidebar-active-border: #5B9FED;
+  --color-sidebar-active-bg: rgba(91, 159, 237, 0.08);
+  
+  --color-table-row-bg: rgba(36, 43, 61, 0.6);
+  --color-table-row-hover: rgba(91, 159, 237, 0.08);
+  --color-table-divider: rgba(255, 255, 255, 0.05);
+}
+
+/* Glassmorphism Utilities */
+@utility glass-card {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  border-radius: 14px;
+}
+
+@utility glass-modal {
+  background: var(--color-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-body);
+  }
+}

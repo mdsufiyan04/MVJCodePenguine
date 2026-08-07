@@ -1,0 +1,186 @@
+.footer {
+    position: relative;
+    padding: 0 0 32px;
+    margin-top: 0;
+    /* transparent — let the global brand gradient show through */
+    background: transparent;
+}
+
+.topGlow {
+    height: 1px;
+    background: var(--border-subtle);
+}
+
+.content {
+    padding-top: 56px;
+}
+
+.cta {
+    text-align: center;
+    padding: 56px 32px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--border-radius-lg);
+    margin-bottom: 56px;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(91, 159, 237, 0.04), transparent 55%);
+    pointer-events: none;
+}
+
+.ctaTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    position: relative;
+    color: var(--text-primary);
+}
+
+.ctaDesc {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.columns {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.brand {
+    max-width: 280px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.logoText {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.logoAccent {
+    color: var(--accent);
+}
+
+.brandDesc {
+    font-size: 0.85rem;
+    color: var(--text-tertiary);
+    line-height: 1.6;
+}
+
+.col h4 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    margin-bottom: 14px;
+}
+
+.col a {
+    display: block;
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    transition: color 200ms var(--ease-out);
+}
+
+.col a:hover {
+    color: var(--text-primary);
+}
+
+.emailLink {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px;
+    flex-direction: row;
+}
+
+.socials {
+    display: flex;
+    gap: 12px;
+}
+
+.socials a {
+    color: var(--text-tertiary);
+    transition: color 200ms var(--ease-out);
+    margin-bottom: 0;
+}
+
+.socials a:hover {
+    color: var(--accent);
+}
+
+.bottom {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+}
+
+.bottom p {
+    font-size: 0.8rem;
+    color: var(--text-tertiary);
+}
+
+/* ════════════════
+   LIGHT MODE
+   ════════════════ */
+[data-theme="light"] .footer {
+    background: transparent;
+}
+
+[data-theme="light"] .cta {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .cta::before {
+    background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.03), transparent 55%);
+}
+
+/* ════════════════
+   RESPONSIVE
+   ════════════════ */
+@media (max-width: 1024px) {
+    .columns {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+    .brand {
+        grid-column: span 2;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .ctaTitle { font-size: 1.5rem; }
+}
+
+@media (max-width: 640px) {
+    .columns { grid-template-columns: 1fr; }
+    .brand   { grid-column: span 1; }
+    .logo    { justify-content: center; }
+    .brandDesc { text-align: center; }
+    .col     { text-align: center; }
+    .col h4  { font-size: 0.8rem; }
+    .col a   { font-size: 0.85rem; }
+    .emailLink { justify-content: center; }
+}

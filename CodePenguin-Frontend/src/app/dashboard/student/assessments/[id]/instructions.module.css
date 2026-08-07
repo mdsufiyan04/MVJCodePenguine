@@ -1,0 +1,532 @@
+/* ══════════════════════════════
+   ASSESSMENT INSTRUCTION PAGE
+   ══════════════════════════════ */
+
+.instructionPage {
+    min-height: 100vh;
+    background: var(--bg-primary, #0B0F1A);
+    padding: 32px 40px;
+    color: #E2E8F0;
+}
+
+/* ── Back link ── */
+.backLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #64748B;
+    font-size: 0.85rem;
+    text-decoration: none;
+    margin-bottom: 24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    font-family: inherit;
+    transition: color 0.15s;
+}
+
+.backLink:hover {
+    color: #94A3B8;
+}
+
+/* ── Header card ── */
+.headerCard {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.06));
+    border: 1px solid rgba(59, 130, 246, 0.15);
+    border-radius: 16px;
+    padding: 32px;
+    margin-bottom: 28px;
+}
+
+.headerTitle {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 16px;
+}
+
+.headerMeta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: #94A3B8;
+}
+
+.metaValue {
+    color: #E2E8F0;
+    font-weight: 600;
+}
+
+/* ── Section ── */
+.section {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+}
+
+.sectionTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #E2E8F0;
+    margin: 0 0 16px;
+}
+
+.sectionIcon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ── Instruction list ── */
+.instructionList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.instructionItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #CBD5E1;
+    line-height: 1.55;
+}
+
+.instructionBullet {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #3B82F6;
+}
+
+.warningItem {
+    composes: instructionItem;
+    color: #FBBF24;
+}
+
+.warningBullet {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #F59E0B;
+}
+
+.dangerItem {
+    composes: instructionItem;
+    color: #F87171;
+}
+
+.dangerBullet {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #EF4444;
+}
+
+/* ── Scoring example box ── */
+.exampleBox {
+    background: rgba(59, 130, 246, 0.04);
+    border: 1px solid rgba(59, 130, 246, 0.1);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 14px;
+    font-size: 0.84rem;
+    color: #94A3B8;
+    line-height: 1.5;
+}
+
+.exampleLabel {
+    font-weight: 600;
+    color: #60A5FA;
+    margin-right: 6px;
+}
+
+/* ── System check panel ── */
+.systemPanel {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 20px;
+}
+
+.systemTitle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #E2E8F0;
+    margin: 0 0 20px;
+}
+
+.checkList {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.checkRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    transition: border-color 0.2s;
+}
+
+.checkRowReady {
+    composes: checkRow;
+    border-color: rgba(34, 197, 94, 0.2);
+    background: rgba(34, 197, 94, 0.03);
+}
+
+.checkRowFailed {
+    composes: checkRow;
+    border-color: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.03);
+}
+
+.checkLabel {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.88rem;
+    color: #CBD5E1;
+}
+
+.checkStatusReady {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #4ADE80;
+}
+
+.checkStatusPending {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #94A3B8;
+}
+
+.checkStatusFailed {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #F87171;
+}
+
+.grantBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: rgba(59, 130, 246, 0.1);
+    color: #60A5FA;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+}
+
+.grantBtn:hover {
+    background: rgba(59, 130, 246, 0.18);
+    border-color: rgba(59, 130, 246, 0.35);
+}
+
+.grantBtn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ── Webcam preview ── */
+.webcamPreview {
+    width: 160px;
+    height: 120px;
+    border-radius: 10px;
+    background: #000;
+    border: 2px solid rgba(34, 197, 94, 0.3);
+    object-fit: cover;
+    margin-top: 12px;
+}
+
+/* ── Agreement ── */
+.agreementSection {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+}
+
+.checkboxRow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.checkbox {
+    width: 20px;
+    height: 20px;
+    accent-color: #3B82F6;
+    cursor: pointer;
+}
+
+.checkboxLabel {
+    font-size: 0.9rem;
+    color: #CBD5E1;
+    user-select: none;
+    cursor: pointer;
+}
+
+/* ── Start button ── */
+.startSection {
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 24px;
+}
+
+.startBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 40px;
+    background: linear-gradient(135deg, #10B981, #059669);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+}
+
+.startBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(16, 185, 129, 0.4);
+}
+
+.startBtn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* ── Loading ── */
+.loadingContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loadingText {
+    font-size: 0.92rem;
+    color: #64748B;
+}
+
+/* ── Error ── */
+.errorContainer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40vh;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+}
+
+.errorText {
+    font-size: 0.95rem;
+    color: #F87171;
+}
+
+.retryBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: #3B82F6;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .instructionPage {
+        padding: 80px 16px 24px;
+    }
+
+    .headerCard {
+        padding: 20px;
+    }
+
+    .headerTitle {
+        font-size: 1.3rem;
+    }
+
+    .headerMeta {
+        gap: 14px;
+    }
+
+    .section,
+    .systemPanel,
+    .agreementSection {
+        padding: 18px;
+    }
+
+    .checkRow,
+    .checkRowReady,
+    .checkRowFailed {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .startBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* ═══ LIGHT MODE ═══ */
+[data-theme="light"] .instructionPage {
+    background: var(--bg-primary);
+    color: #1a202c;
+}
+
+[data-theme="light"] .backLink {
+    color: #718096;
+}
+
+[data-theme="light"] .backLink:hover {
+    color: #4a5568;
+}
+
+[data-theme="light"] .headerCard {
+    background: linear-gradient(135deg, rgba(59, 130, 246, 0.06), rgba(139, 92, 246, 0.04));
+    border-color: rgba(59, 130, 246, 0.12);
+}
+
+[data-theme="light"] .headerTitle {
+    color: #1a202c;
+}
+
+[data-theme="light"] .metaItem {
+    color: #718096;
+}
+
+[data-theme="light"] .metaValue {
+    color: #1a202c;
+}
+
+[data-theme="light"] .section {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .sectionTitle {
+    color: #1a202c;
+}
+
+[data-theme="light"] .instructionItem {
+    color: #4a5568;
+}
+
+[data-theme="light"] .exampleBox {
+    background: rgba(59, 130, 246, 0.03);
+    border-color: rgba(59, 130, 246, 0.08);
+    color: #4a5568;
+}
+
+[data-theme="light"] .systemPanel {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .systemTitle {
+    color: #1a202c;
+}
+
+[data-theme="light"] .checkRow {
+    background: rgba(0, 0, 0, 0.01);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .checkLabel {
+    color: #4a5568;
+}
+
+[data-theme="light"] .checkStatusPending {
+    color: #718096;
+}
+
+[data-theme="light"] .agreementSection {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .checkboxLabel {
+    color: #4a5568;
+}
+
+[data-theme="light"] .loadingText {
+    color: #718096;
+}
+
+[data-theme="light"] .loadingContainer {
+    background: var(--bg-primary);
+}

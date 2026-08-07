@@ -1,0 +1,121 @@
+name: DB Backup Sync — Primary → Backup (every 12h)
+
+on:
+  # Runs automatically every 12 hours (00:00 and 12:00 UTC)
+  schedule:
+    - cron: '0 */12 * * *'
+
+  # Manual trigger — use this for the INITIAL full data copy
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "sync" to confirm you want to overwrite the backup DB'
+        required: true
+        default: 'sync'
+
+jobs:
+  sync:
+    name: Dump Primary → Restore Backup
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validate manual trigger input
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          if [ "${{ github.event.inputs.confirm }}" != "sync" ]; then
+            echo "❌ Confirmation input did not match 'sync'. Aborting."
+            exit 1
+          fi
+
+      - name: Install PostgreSQL client tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y postgresql-client
+
+      - name: Verify DB connections
+        run: |
+          echo "🔍 Checking primary DB connection..."
+          psql "${{ secrets.PRIMARY_DB_URL }}" -c "SELECT current_database(), now();"
+
+          echo "🔍 Checking backup DB connection..."
+          psql "${{ secrets.BACKUP_DB_URL }}" -c "SELECT current_database(), now();"
+
+      - name: Dump primary and restore to backup
+        run: |
+          echo "🚀 Starting sync: Primary → Backup..."
+
+          # Neon pooler URLs (PgBouncer) do NOT support pg_dump / full psql restores.
+          # Derive DIRECT connection by stripping "-pooler" from the endpoint hostname.
+          # e.g. ep-dark-truth-ao1nw1k9-pooler.c-2... → ep-dark-truth-ao1nw1k9.c-2...
+          PRIMARY_DIRECT=$(echo "${{ secrets.PRIMARY_DB_URL }}" | sed 's/-pooler\././')
+          BACKUP_DIRECT=$(echo "${{ secrets.BACKUP_DB_URL }}"  | sed 's/-pooler\././')
+
+          echo "Primary direct host: $(echo "$PRIMARY_DIRECT" | grep -oP '@\K[^/?]+')"
+          echo "Backup  direct host: $(echo "$BACKUP_DIRECT"  | grep -oP '@\K[^/?]+')"
+
+          # Verify direct connections work before starting the dump
+          echo "Verifying direct connections..."
+          psql "$PRIMARY_DIRECT" -c "SELECT 'primary direct ok', now();"
+          psql "$BACKUP_DIRECT"  -c "SELECT 'backup direct ok',  now();"
+
+          # pg_dump flags:
+          # --clean --if-exists : DROP then recreate every object (full overwrite)
+          # --no-owner          : skip OWNER TO (avoids role mismatch on Neon)
+          # --no-acl            : skip GRANT/REVOKE (Neon manages its own ACLs)
+          # --format=plain      : plain SQL — pipeable directly into psql
+          pg_dump \
+            --clean \
+            --if-exists \
+            --no-owner \
+            --no-acl \
+            --format=plain \
+            "$PRIMARY_DIRECT" \
+          | psql \
+            --single-transaction \
+            "$BACKUP_DIRECT"
+
+          echo "✅ Sync complete at $(date -u)"
+
+      - name: Verify row counts match (exact COUNT)
+        run: |
+          echo "📊 Collecting EXACT row counts from PRIMARY..."
+
+          # Uses a PL/pgSQL function to run COUNT(*) for every table via EXECUTE.
+          # Table names are quoted with format('%I') server-side inside Postgres —
+          # they never touch the bash shell at all. Returns exact counts, not estimates.
+          COUNT_FUNC="
+            CREATE OR REPLACE FUNCTION pg_temp.count_all_tables()
+            RETURNS TABLE(tbl text, cnt bigint) AS \$\$
+            DECLARE r RECORD;
+            BEGIN
+              FOR r IN
+                SELECT table_name FROM information_schema.tables
+                WHERE table_schema = 'public' AND table_type = 'BASE TABLE'
+                ORDER BY table_name
+              LOOP
+                RETURN QUERY EXECUTE format('SELECT %L::text, COUNT(*) FROM %I', r.table_name, r.table_name);
+              END LOOP;
+            END;
+            \$\$ LANGUAGE plpgsql;
+            SELECT tbl || '|' || cnt FROM pg_temp.count_all_tables() ORDER BY tbl;
+          "
+
+          PRIMARY_COUNTS=$(psql "${{ secrets.PRIMARY_DB_URL }}" -t -A -c "$COUNT_FUNC")
+          echo "📊 Collecting EXACT row counts from BACKUP..."
+          BACKUP_COUNTS=$(psql "${{ secrets.BACKUP_DB_URL }}"  -t -A -c "$COUNT_FUNC")
+
+          echo ""
+          echo "=== PRIMARY row counts ==="
+          echo "$PRIMARY_COUNTS"
+          echo ""
+          echo "=== BACKUP row counts ==="
+          echo "$BACKUP_COUNTS"
+          echo ""
+
+          if [ "$PRIMARY_COUNTS" = "$BACKUP_COUNTS" ]; then
+            echo "✅ All tables verified — primary and backup row counts match exactly!"
+          else
+            echo "❌ MISMATCH DETECTED — diff (< primary  > backup):"
+            diff <(echo "$PRIMARY_COUNTS") <(echo "$BACKUP_COUNTS") || true
+            exit 1
+          fi

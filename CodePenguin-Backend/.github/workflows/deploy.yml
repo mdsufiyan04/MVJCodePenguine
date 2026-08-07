@@ -1,0 +1,206 @@
+name: CI/CD — Build, Test, and Prod Deploy
+
+on:
+  push:
+    branches: [main, test]
+  pull_request_review:
+    types: [submitted]   # fires when a reviewer submits a review (approved/changes requested)
+  workflow_dispatch:
+    branches: [main]   # manual trigger only allowed from main branch
+    inputs:
+      deploy_to_prod:
+        description: 'Deploy all the way to PRODUCTION'
+        required: true
+        type: boolean
+        default: false
+
+env:
+  IMAGE_TAG: ${{ github.sha }}
+  IMAGE: garv0108/codepenguin-backend
+
+jobs:
+  # ── 1. Build & Push Docker Image ─────────────────────────────
+  build:
+    name: Build & Push Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_TOKEN }}
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build and push image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ env.IMAGE }}:latest
+            ${{ env.IMAGE }}:${{ env.IMAGE_TAG }}
+          cache-from: type=registry,ref=${{ env.IMAGE }}:buildcache
+          cache-to: type=registry,ref=${{ env.IMAGE }}:buildcache,mode=max
+
+  # ── 2. Deploy to Test Server (auto) ──────────────────────────
+  deploy-test:
+    name: Deploy to Test Server
+    needs: build
+    runs-on: ubuntu-latest
+    # Runs when:
+    #   - direct push to `test` branch
+    #   - a PR targeting `test` is approved
+    #   - manual workflow_dispatch (prod deploy always validates Beta first)
+    if: |
+      (github.event_name == 'push' && github.ref == 'refs/heads/test') ||
+      (github.event_name == 'pull_request_review' && github.event.review.state == 'approved' && github.event.pull_request.base.ref == 'test') ||
+      github.event_name == 'workflow_dispatch'
+    steps:
+      - name: SSH into test server and deploy
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.TEST_SERVER_HOST }}
+          username: ${{ secrets.TEST_SERVER_USER }}
+          key: ${{ secrets.TEST_SERVER_SSH_KEY }}
+          # IMAGE_TAG passed explicitly via envs so it's clear this is runtime injection
+          envs: IMAGE_TAG
+          script: |
+            cd ~/codepenguin
+            [ -f last_deploy.txt ] && cp last_deploy.txt last_deploy.bak.txt
+
+            docker compose -f docker-compose.test.yml pull
+            docker compose -f docker-compose.test.yml up -d
+            echo "$IMAGE_TAG" > last_deploy.txt
+
+            # Poll container health (max 30s, check every 5s)
+            STATUS="starting"
+            CONTAINER="codepenguin-test"   # must match container_name in docker-compose.test.yml
+            for i in {1..6}; do
+              STATUS=$(docker inspect --format='{{.State.Health.Status}}' $CONTAINER 2>/dev/null || echo "missing")
+              echo "Health check attempt $i/6: $STATUS"
+              [ "$STATUS" = "healthy" ] && break
+              sleep 5
+            done
+
+            if [ "$STATUS" != "healthy" ]; then
+              echo "❌ Test container unhealthy ($STATUS) — check your image"
+              docker logs --tail=30 $CONTAINER
+              exit 1
+            fi
+
+            # Only prune AFTER confirming healthy (keeps rollback image safe)
+            docker image prune -af
+            echo "✅ Test server updated to $IMAGE_TAG at $(date)"
+
+  # ── 3. Health Check on Test Server ───────────────────────────
+  health-check:
+    name: Health Check Test Server
+    needs: deploy-test
+    runs-on: ubuntu-latest
+    if: |
+      (github.event_name == 'push' && github.ref == 'refs/heads/test') ||
+      (github.event_name == 'pull_request_review' && github.event.review.state == 'approved' && github.event.pull_request.base.ref == 'test') ||
+      github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Check test API health (retries every 5s, max 5 attempts)
+        run: |
+          curl -f --retry 5 --retry-delay 5 --retry-connrefused \
+            https://beta-api.codepenguin.tech/health \
+            || (echo "❌ Health check failed — blocking prod deploy" && exit 1)
+
+  # ── 4. Deploy to Prod Server (Manual Trigger) ─────────────────
+  deploy-prod:
+    name: Deploy to Production
+    needs: health-check
+    runs-on: ubuntu-latest
+    # Only runs if manually triggered via GitHub Actions UI and the checkbox is checked
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_to_prod == true
+    steps:
+      - name: SSH into prod server and deploy
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.PROD_SERVER_HOST }}
+          username: ${{ secrets.PROD_SERVER_USER }}
+          key: ${{ secrets.PROD_SERVER_SSH_KEY }}
+          # IMAGE_TAG passed explicitly via envs
+          envs: IMAGE_TAG
+          script: |
+            cd ~/codepenguin
+            [ -f last_deploy.txt ] && cp last_deploy.txt last_deploy.bak.txt
+            PREV_TAG=$(cat last_deploy.bak.txt 2>/dev/null || echo "none")
+            echo "Previous deploy: $PREV_TAG"
+
+            CONTAINER="codepenguin-prod"   # must match container_name in docker-compose.prod.yml
+            docker compose -f docker-compose.prod.yml pull
+            docker compose -f docker-compose.prod.yml up -d
+
+            # Poll container health (max 30s, check every 5s)
+            STATUS="starting"
+            for i in {1..6}; do
+              STATUS=$(docker inspect --format='{{.State.Health.Status}}' $CONTAINER 2>/dev/null || echo "missing")
+              echo "Health check attempt $i/6: $STATUS"
+              [ "$STATUS" = "healthy" ] && break
+              sleep 5
+            done
+
+            rollback() {
+              echo "⏪ Rolling back to $PREV_TAG"
+              if [ "$PREV_TAG" = "none" ]; then
+                echo "❌ No rollback image available — manual intervention needed"
+                exit 1
+              fi
+              export IMAGE_TAG=$PREV_TAG
+              docker compose -f docker-compose.prod.yml pull
+              docker compose -f docker-compose.prod.yml up -d
+              exit 1
+            }
+
+            if [ "$STATUS" != "healthy" ]; then
+              echo "❌ Container status: $STATUS"
+              docker logs --tail=30 $CONTAINER
+              rollback
+            fi
+
+            # External health check — validates full stack: DNS + SSL + Nginx + app
+            echo "🌐 Checking https://api.codepenguin.tech/health ..."
+            if ! curl -f --retry 5 --retry-delay 5 --retry-connrefused https://api.codepenguin.tech/health; then
+              echo "❌ External health check failed"
+              rollback
+            fi
+
+            # All checks passed — save tag, prune old images
+            echo "$IMAGE_TAG" > last_deploy.txt
+            docker image prune -af
+
+            # Log final state for CI visibility
+            docker compose -f docker-compose.prod.yml ps
+            docker logs --tail=20 $CONTAINER
+            echo "🐳 Running image: $(docker inspect $CONTAINER --format='{{.Config.Image}}')"
+
+            echo "✅ Production updated to $IMAGE_TAG at $(date)"
+
+      # ── Failure notification ─────────────────────────────────
+      - name: Notify on failure
+        if: failure()
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 465
+          username: ${{ secrets.ALERT_EMAIL_USER }}
+          password: ${{ secrets.ALERT_EMAIL_PASS }}
+          to: ${{ secrets.ALERT_EMAIL_TO }}
+          from: CodePenguin CI/CD
+          subject: "❌ PROD Deploy Failed — ${{ github.sha }}"
+          body: |
+            Production deployment failed.
+
+            Commit : ${{ github.sha }}
+            Author : ${{ github.actor }}
+            Repo   : ${{ github.repository }}
+
+            View run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}

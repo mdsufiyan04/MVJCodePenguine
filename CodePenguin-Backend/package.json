@@ -1,0 +1,53 @@
+{
+  "name": "codepenguin-backend",
+  "version": "1.0.0",
+  "description": "CodePenguin Placement Portal - Backend Auth Service",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:dev": "nodemon server.js",
+    "start:prod": "cross-env NODE_ENV=production node server.js",
+    "dev": "cross-env NODE_ENV=local nodemon server.js",
+    "dev:local": "cross-env NODE_ENV=local nodemon server.js",
+    "dev:test": "nodemon server.js",
+    "dev:prod": "cross-env NODE_ENV=production nodemon server.js",
+    "migrate": "node scripts/migrate-orgs.js",
+    "migrate:list": "node scripts/migrate-orgs.js --list",
+    "migrate:global": "node scripts/migrate.cjs",
+    "migrate:global:dry": "node scripts/migrate.cjs --dry-run",
+    "migrate:global:list": "node scripts/migrate-global.js --list",
+    "docker:build": "docker build -t garv0108/codepenguin-backend .",
+    "docker:push": "docker push garv0108/codepenguin-backend:latest",
+    "docker:run": "docker run -d -p 5000:5000 --env-file .env.test -e NODE_ENV=development --restart unless-stopped --name codepenguin garv0108/codepenguin-backend:latest",
+    "docker:stop": "docker stop codepenguin && docker rm codepenguin",
+    "docker:logs": "docker logs -f codepenguin",
+    "docker:shell": "docker exec -it codepenguin sh",
+    "compose:test": "docker compose -f docker-compose.test.yml up -d",
+    "compose:prod": "docker compose -f docker-compose.prod.yml up -d",
+    "compose:down": "docker compose -f docker-compose.test.yml down",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-bedrock-runtime": "^3.1034.0",
+    "@google/generative-ai": "^0.24.1",
+    "axios": "^1.14.0",
+    "cloudinary": "^2.9.0",
+    "cors": "^2.8.6",
+    "dotenv": "^17.2.4",
+    "express": "^5.2.1",
+    "groq-sdk": "^1.1.2",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.0.2",
+    "node-cron": "^4.2.1",
+    "node-fetch": "^2.7.0",
+    "nodemailer": "^8.0.1",
+    "pg": "^8.18.0"
+  },
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "nodemon": "^3.1.14"
+  }
+}

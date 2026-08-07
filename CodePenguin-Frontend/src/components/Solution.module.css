@@ -1,0 +1,145 @@
+.section {
+    position: relative;
+    padding: 120px 0;
+    overflow: hidden;
+    /* transparent — inherits global brand gradient */
+    background: transparent;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    gap: 80px;
+}
+
+/* ════════════════════════
+   LEFT SIDE (40%)
+   ════════════════════════ */
+.leftSide {
+    flex: 0 0 40%;
+    max-width: 500px;
+}
+
+.heading {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    background: linear-gradient(135deg, #ffffff 0%, #5B9FED 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.description {
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin-bottom: 32px;
+    max-width: 480px;
+}
+
+.cyclingWord {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 600;
+    position: relative;
+}
+
+.ctaButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 28px;
+    background: var(--accent);
+    color: white;
+    font-weight: 600;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    transition: background 300ms, transform 200ms, box-shadow 300ms;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.ctaButton:hover {
+    background: var(--accent-dim);
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}
+
+.ctaButton svg {
+    transition: transform 200ms;
+}
+.ctaButton:hover svg {
+    transform: translateX(4px);
+}
+
+/* ════════════════════════
+   RIGHT SIDE (60%)
+   ════════════════════════ */
+.rightSide {
+    flex: 0 0 60%;
+    position: relative;
+}
+
+.ecosystem {
+    width: 100%;
+    height: auto;
+}
+
+/* ════════════════════════
+   RESPONSIVE
+   ════════════════════════ */
+@media (max-width: 1024px) {
+    .container {
+        flex-direction: column;
+        padding: 0 40px;
+        gap: 60px;
+    }
+
+    .leftSide,
+    .rightSide {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
+
+    .heading     { font-size: 2.5rem; }
+    .description { font-size: 1rem; }
+}
+
+@media (max-width: 768px) {
+    .section    { padding: 72px 0; }
+    .container  { padding: 0 20px; gap: 36px; }
+    .heading    { font-size: 2rem; text-align: center; }
+    .description { font-size: 0.95rem; text-align: center; }
+    .leftSide   { display: flex; flex-direction: column; align-items: center; }
+    .ctaButton  { align-self: center; }
+    .ecosystem  { max-width: 100%; }
+}
+
+@media (max-width: 480px) {
+    .heading    { font-size: 1.75rem; }
+    .description { font-size: 0.9rem; }
+    .ctaButton  { font-size: 0.9rem; padding: 12px 22px; }
+}
+
+/* ═══ LIGHT MODE ═══ */
+[data-theme="light"] .heading {
+    background: linear-gradient(135deg, #0f172a 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+[data-theme="light"] .description {
+    color: var(--text-secondary);
+}
+
+[data-theme="light"] .ctaButton {
+    box-shadow: var(--shadow-sm);
+}
+[data-theme="light"] .ctaButton:hover {
+    box-shadow: var(--shadow-md);
+}

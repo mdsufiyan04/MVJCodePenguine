@@ -1,0 +1,162 @@
+/* ════════════════════════════════════════
+   HOW IT WORKS — Spring Sliding Carousel
+   ════════════════════════════════════════ */
+
+.section {
+    position: relative;
+    padding: 120px 0 100px;
+    background: transparent;
+}
+
+/* ── Header ── */
+.header {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    margin-bottom: 56px;
+}
+
+.title {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.03em;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+/* ── Outer mask — clips the sliding row ── */
+.track {
+    width: 100%;
+    overflow: hidden;
+    /* vertical padding prevents scale() clipping */
+    padding: 28px 0;
+}
+
+/* ── The sliding row — moved via Framer x ── */
+.row {
+    display: flex;
+    gap: 20px;       /* must match JS GAP constant */
+    will-change: transform;
+}
+
+/* ── Individual card ── */
+.card {
+    min-width: 260px;  /* must match JS CARD_WIDTH constant */
+    max-width: 260px;
+    flex-shrink: 0;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    background: rgba(255, 255, 255, 0.02);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    padding: 26px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    cursor: pointer;
+    /* scale + shadow controlled via inline style / Framer */
+    transition: border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* ── Step number ── */
+.num {
+    font-size: 0.68rem;
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--text-tertiary);
+    letter-spacing: 0.08em;
+}
+
+/* ── Icon ── */
+.iconWrap {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ── Title ── */
+.cardTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin: 0;
+}
+
+/* ── Description ── */
+.cardDesc {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ════════════════════════════════════════
+   DOT INDICATORS
+   ════════════════════════════════════════ */
+.dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.dot {
+    height: 6px;
+    border-radius: 99px;
+    cursor: pointer;
+    transition: all 0.35s ease;
+}
+
+/* ════════════════════════════════════════
+   LIGHT MODE
+   ════════════════════════════════════════ */
+[data-theme="light"] .card {
+    background: #ffffff;
+    border-color: #e5e7eb;
+    backdrop-filter: none;
+}
+
+[data-theme="light"] .title {
+    background: linear-gradient(to right, #0f172a 0%, #2563eb 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+[data-theme="light"] .cardTitle { color: #0f172a; }
+[data-theme="light"] .cardDesc  { color: #4a5568; }
+
+/* Dots: inactive must be dark on white background */
+[data-theme="light"] .dot {
+    background: rgba(0, 0, 0, 0.18);
+}
+
+/* ════════════════════════════════════════
+   RESPONSIVE
+   ════════════════════════════════════════ */
+@media (max-width: 768px) {
+    .section { padding: 72px 0 72px; }
+    .header  { padding: 0 20px; margin-bottom: 36px; }
+    .title   { font-size: 2rem; }
+    .subtitle { font-size: 0.95rem; }
+}
+
+@media (max-width: 480px) {
+    .title   { font-size: 1.75rem; }
+    .card    { min-width: 200px; max-width: 200px; padding: 20px 16px; }
+    .cardTitle { font-size: 0.92rem; }
+    .cardDesc  { font-size: 0.78rem; }
+}

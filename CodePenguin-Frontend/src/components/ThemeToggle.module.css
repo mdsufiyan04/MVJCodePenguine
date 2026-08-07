@@ -1,0 +1,33 @@
+.toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #94A3B8;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.toggle:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #E2E8F0;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Light mode styles */
+[data-theme="light"] .toggle {
+    border-color: rgba(0, 0, 0, 0.12);
+    background: rgba(0, 0, 0, 0.04);
+    color: #4a5568;
+}
+
+[data-theme="light"] .toggle:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: #1a202c;
+    border-color: rgba(0, 0, 0, 0.2);
+}

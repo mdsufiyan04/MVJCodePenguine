@@ -1,0 +1,745 @@
+/* ── Page Shell ── */
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 80px 20px 60px;
+    background: #0B0F19;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.page::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(91, 159, 237, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ── Logo ── */
+.logo {
+    position: absolute;
+    top: 28px;
+    left: 40px;
+    z-index: 10;
+    transition: opacity 200ms;
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
+
+/* ── Layout ── */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+    align-items: flex-start;
+    margin-top: 20px;
+}
+
+/* ── Left Panel ── */
+.leftPanel {
+    padding-top: 80px;
+    color: #fff;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    background: rgba(91, 159, 237, 0.12);
+    border: 1px solid rgba(91, 159, 237, 0.25);
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #5B9FED;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.heading {
+    font-size: 2.6rem;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #94A3B8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.description {
+    font-size: 1rem;
+    color: #94A3B8;
+    line-height: 1.65;
+    margin-bottom: 36px;
+    max-width: 420px;
+}
+
+.benefitsList {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.benefitItem {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 0.95rem;
+    color: #E2E8F0;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.checkIcon {
+    width: 22px;
+    height: 22px;
+    background: rgba(59, 130, 246, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3B82F6;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* ── Card ── */
+.card {
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 36px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Type Toggle ── */
+.typeToggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.typeBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #64748B;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 200ms;
+    font-family: inherit;
+}
+
+.typeBtn:hover {
+    color: #94A3B8;
+}
+
+.typeBtnActive {
+    background: #1E293B;
+    color: #5B9FED;
+    border: 1px solid rgba(91, 159, 237, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Error ── */
+.errorBox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    color: #ef4444;
+    font-size: 0.88rem;
+    margin-bottom: 16px;
+}
+
+/* ── Form ── */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sectionLabel {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #5B9FED;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    margin-top: 4px;
+}
+
+.sectionLabel:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.row3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: #CBD5E1;
+    letter-spacing: 0.01em;
+}
+
+.req {
+    color: #F87171;
+    margin-left: 2px;
+}
+
+.hint {
+    color: #64748B;
+    font-weight: 400;
+    font-size: 0.78rem;
+}
+
+.input,
+.select,
+.textarea {
+    width: 100%;
+    padding: 10px 14px;
+    background: #1F2937;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.9rem;
+    transition: all 200ms ease;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 0.9rem center;
+    background-size: 1em;
+    padding-right: 2.4rem;
+    background-color: #1F2937;
+}
+
+.textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+    color: #4B5563;
+}
+
+/* ── Checkbox Grid ── */
+.checkGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+    margin-top: 4px;
+}
+
+.checkLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: #CBD5E1;
+    cursor: pointer;
+}
+
+.checkbox {
+    width: 16px;
+    height: 16px;
+    accent-color: #3B82F6;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+/* ── File Upload ── */
+.fileLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    background: #1F2937;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    color: #64748B;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 200ms;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.fileLabel:hover {
+    border-color: rgba(91, 159, 237, 0.4);
+    color: #5B9FED;
+}
+
+.fileInput {
+    display: none;
+}
+
+/* ── Terms ── */
+.termsLabel {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.86rem;
+    color: #94A3B8;
+    line-height: 1.5;
+    cursor: pointer;
+    margin-top: 4px;
+}
+
+.termsLink {
+    color: #5B9FED;
+    text-decoration: none;
+}
+
+.termsLink:hover {
+    text-decoration: underline;
+}
+
+/* ── Submit Button ── */
+.submitBtn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 200ms;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    letter-spacing: 0.01em;
+}
+
+.submitBtn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+}
+
+.submitBtn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    background: #374151;
+}
+
+/* ── Spinner ── */
+.spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    flex-shrink: 0;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Back Link ── */
+.backLink {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.backLink a {
+    font-size: 0.88rem;
+    color: #6B7280;
+    text-decoration: none;
+    transition: color 200ms;
+}
+
+.backLink a:hover {
+    color: #94A3B8;
+}
+
+/* ── Success Screen ── */
+.successWrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 520px;
+    width: 100%;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 60px 48px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+    margin-top: 60px;
+    position: relative;
+    z-index: 1;
+}
+
+.successIcon {
+    width: 72px;
+    height: 72px;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #22c55e;
+    margin-bottom: 24px;
+}
+
+.successTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 16px;
+}
+
+.successText {
+    font-size: 1rem;
+    color: #94A3B8;
+    line-height: 1.65;
+    margin-bottom: 28px;
+}
+
+.refBox {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    padding: 14px 24px;
+    margin-bottom: 28px;
+    width: 100%;
+}
+
+.refLabel {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748B;
+    font-weight: 600;
+}
+
+.refId {
+    font-size: 0.88rem;
+    color: #5B9FED;
+    font-family: monospace;
+    word-break: break-all;
+}
+
+.backBtn {
+    display: inline-block;
+    padding: 12px 28px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    color: #E2E8F0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 200ms;
+}
+
+.backBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        max-width: 680px;
+    }
+
+    .leftPanel {
+        padding-top: 0;
+        text-align: center;
+    }
+
+    .description {
+        margin: 0 auto 28px;
+    }
+
+    .benefitsList {
+        text-align: left;
+        max-width: 480px;
+        margin: 0 auto;
+    }
+
+    .heading {
+        font-size: 2.2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .page {
+        padding: 72px 16px 48px;
+    }
+
+    .card {
+        padding: 28px 20px;
+    }
+
+    .container {
+        margin-top: 8px;
+    }
+
+    .row,
+    .row3 {
+        grid-template-columns: 1fr;
+    }
+
+    .checkGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .heading {
+        font-size: 1.8rem;
+    }
+
+    .successWrap {
+        padding: 40px 24px;
+    }
+}
+
+/* ═══ LIGHT MODE ═══ */
+[data-theme="light"] .page {
+    background: #f0f4f8;
+}
+
+[data-theme="light"] .page::before {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+}
+
+[data-theme="light"] .page::after {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.03) 0%, transparent 70%);
+}
+
+[data-theme="light"] .leftPanel {
+    color: #1a202c;
+}
+
+[data-theme="light"] .heading {
+    background: linear-gradient(135deg, #1a202c 0%, #4a5568 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+[data-theme="light"] .description {
+    color: #718096;
+}
+
+[data-theme="light"] .benefitItem {
+    color: #2d3748;
+}
+
+[data-theme="light"] .card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .typeToggle {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .typeBtn {
+    color: #718096;
+}
+
+[data-theme="light"] .typeBtn:hover {
+    color: #4a5568;
+}
+
+[data-theme="light"] .typeBtnActive {
+    background: #ffffff;
+    color: #3B82F6;
+    border-color: rgba(59, 130, 246, 0.25);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .sectionLabel {
+    border-top-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .label {
+    color: #4a5568;
+}
+
+[data-theme="light"] .hint {
+    color: #a0aec0;
+}
+
+[data-theme="light"] .input,
+[data-theme="light"] .select,
+[data-theme="light"] .textarea {
+    background: #f7fafc;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #1a202c;
+}
+
+[data-theme="light"] .select {
+    background-color: #f7fafc;
+}
+
+[data-theme="light"] .input:focus,
+[data-theme="light"] .select:focus,
+[data-theme="light"] .textarea:focus {
+    background: #ffffff;
+    border-color: #3B82F6;
+}
+
+[data-theme="light"] .input::placeholder,
+[data-theme="light"] .textarea::placeholder {
+    color: #a0aec0;
+}
+
+[data-theme="light"] .checkLabel {
+    color: #4a5568;
+}
+
+[data-theme="light"] .fileLabel {
+    background: #f7fafc;
+    border-color: rgba(0, 0, 0, 0.12);
+    color: #718096;
+}
+
+[data-theme="light"] .fileLabel:hover {
+    border-color: rgba(59, 130, 246, 0.4);
+    color: #3B82F6;
+}
+
+[data-theme="light"] .termsLabel {
+    color: #718096;
+}
+
+[data-theme="light"] .submitBtn:disabled {
+    background: #e2e8f0;
+    color: #a0aec0;
+}
+
+[data-theme="light"] .backLink a {
+    color: #718096;
+}
+
+[data-theme="light"] .backLink a:hover {
+    color: #4a5568;
+}
+
+[data-theme="light"] .successWrap {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .successTitle {
+    color: #1a202c;
+}
+
+[data-theme="light"] .successText {
+    color: #718096;
+}
+
+[data-theme="light"] .refBox {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .refLabel {
+    color: #a0aec0;
+}
+
+[data-theme="light"] .backBtn {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #4a5568;
+}
+
+[data-theme="light"] .backBtn:hover {
+    background: rgba(0, 0, 0, 0.06);
+    border-color: rgba(0, 0, 0, 0.15);
+}

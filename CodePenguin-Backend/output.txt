@@ -1,0 +1,388 @@
+ASSESSMENTS:
+[
+  {
+    "id": "986bc5a0-22fd-46af-8046-6eb78d2183ed",
+    "title": "abs",
+    "status": "active"
+  },
+  {
+    "id": "2b155fdb-066d-4bce-a99b-c3d4eb5c8384",
+    "title": "dfd",
+    "status": "draft"
+  },
+  {
+    "id": "4874abb1-2279-4ec2-a93e-ff75fd21e999",
+    "title": "ddf",
+    "status": "draft"
+  },
+  {
+    "id": "3bd894ed-9210-4925-9735-a94006196969",
+    "title": "huh",
+    "status": "draft"
+  },
+  {
+    "id": "7fa83746-015c-4ef7-bf70-2966017810a7",
+    "title": "preparation test",
+    "status": "active"
+  },
+  {
+    "id": "0ba139ab-b2b7-4ec0-9274-5b2069c64bef",
+    "title": "ek",
+    "status": "active"
+  },
+  {
+    "id": "c81a201e-a0e5-4981-bc05-de304f0a462f",
+    "title": "Data Structures Mid-Semester Test",
+    "status": "active"
+  },
+  {
+    "id": "439d21fe-b0d5-4189-b67c-024ed7d0d343",
+    "title": "Assessment 1",
+    "status": "active"
+  },
+  {
+    "id": "4fee26b0-8774-420e-aaba-a4bf248ed62f",
+    "title": "Mock Test 10",
+    "status": "active"
+  },
+  {
+    "id": "abe73cf3-0652-4924-83de-5041230b7523",
+    "title": "Mock test 1",
+    "status": "active"
+  },
+  {
+    "id": "4918f27f-3dc7-4f91-a343-a66e7beb1fc8",
+    "title": "Mock test 2",
+    "status": "active"
+  },
+  {
+    "id": "e6c216a2-b1ff-4894-884f-18c009b6a242",
+    "title": "Mock test 3 ",
+    "status": "active"
+  },
+  {
+    "id": "736d349e-da11-4662-a0e2-e2caf5552264",
+    "title": "Mock Test 4 ",
+    "status": "active"
+  },
+  {
+    "id": "b0fbfda2-2703-4022-9b5e-188b6245622a",
+    "title": "Mock Test 6 ",
+    "status": "active"
+  },
+  {
+    "id": "9b7d91e4-776b-4cac-af9f-4f8c4e0a125f",
+    "title": "Mock Test 5 ",
+    "status": "active"
+  },
+  {
+    "id": "7e4d413a-50eb-4dc2-b772-7c917e209c2e",
+    "title": "Mock test 7 ",
+    "status": "active"
+  }
+]
+
+INVITEES FOR [abs]:
+[]
+
+INVITEES FOR [dfd]:
+[]
+
+INVITEES FOR [ddf]:
+[]
+
+INVITEES FOR [huh]:
+[]
+
+INVITEES FOR [preparation test]:
+[]
+
+INVITEES FOR [ek]:
+[
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "in_progress"
+  }
+]
+
+INVITEES FOR [Data Structures Mid-Semester Test]:
+[
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "completed"
+  }
+]
+
+INVITEES FOR [Assessment 1]:
+[
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": null,
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  },
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "completed"
+  },
+  {
+    "user_id": "71f2be9a-1180-4283-b37b-94e193ea4aa6",
+    "email": null,
+    "full_name": null,
+    "status": "completed"
+  }
+]
+
+INVITEES FOR [Mock Test 10]:
+[
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "completed"
+  }
+]
+
+INVITEES FOR [Mock test 1]:
+[
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  }
+]
+
+INVITEES FOR [Mock test 2]:
+[]
+
+INVITEES FOR [Mock test 3 ]:
+[
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "invited"
+  }
+]
+
+INVITEES FOR [Mock Test 4 ]:
+[
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "completed"
+  }
+]
+
+INVITEES FOR [Mock Test 6 ]:
+[
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "completed"
+  }
+]
+
+INVITEES FOR [Mock Test 5 ]:
+[
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "completed"
+  }
+]
+
+INVITEES FOR [Mock test 7 ]:
+[
+  {
+    "user_id": "09924ecb-47aa-4d4e-8fca-8a870351bb07",
+    "email": null,
+    "full_name": null,
+    "status": "completed"
+  }
+]
+

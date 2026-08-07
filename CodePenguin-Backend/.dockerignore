@@ -1,0 +1,46 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+nodemon.json
+
+# Environment — passed at runtime per server, NOT baked into image
+.env
+.env.test
+.env.prod
+.env.local
+.env.example
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docs
+docs/
+*.md
+LICENSE
+
+# Build output
+dist/
+build/
+
+# Tests
+coverage/
+.nyc_output/
+tmp/
+
+# Misc
+check_columns.js
+sample_questions.csv
+docker-compose*.yml
+
+# Gemini agent
+.gemini/
+.agents/

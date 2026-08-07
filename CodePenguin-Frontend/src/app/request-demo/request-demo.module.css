@@ -1,0 +1,393 @@
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background: #0B0F19;
+    /* Deep dark blue/black background */
+    position: relative;
+    overflow-x: hidden;
+}
+
+.logo {
+    position: absolute;
+    top: 32px;
+    left: 40px;
+    z-index: 10;
+    transition: opacity 200ms;
+}
+
+.logo:hover {
+    opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+    .logo {
+        top: 24px;
+        left: 24px;
+        width: 160px;
+        height: auto;
+    }
+}
+
+/* Background glow */
+.page::before {
+    content: '';
+    position: absolute;
+    top: -10%;
+    left: -10%;
+    width: 800px;
+    height: 800px;
+    background: radial-gradient(circle, rgba(91, 159, 237, 0.08) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.page::after {
+    content: '';
+    position: absolute;
+    bottom: -10%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(91, 159, 237, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    /* Wider container for 2 columns */
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: flex-start;
+}
+
+/* --- Left Section (Info Panel) --- */
+.leftPanel {
+    padding-top: 100px;
+    color: #ffffff;
+}
+
+.heading {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 24px;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #94A3B8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.description {
+    font-size: 1.1rem;
+    color: #94A3B8;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    max-width: 480px;
+}
+
+.benefitsList {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.benefitItem {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1.05rem;
+    color: #E2E8F0;
+    font-weight: 500;
+}
+
+.checkIcon {
+    width: 24px;
+    height: 24px;
+    background: rgba(59, 130, 246, 0.15);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3B82F6;
+    flex-shrink: 0;
+}
+
+/* --- Right Section (Form Card) --- */
+.card {
+    background: #111827;
+    /* Dark card background */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    /* Lighter label for better contrast */
+    letter-spacing: 0.01em;
+}
+
+.required {
+    color: #F87171;
+    margin-left: 2px;
+}
+
+.input,
+.select {
+    width: 100%;
+    padding: 12px 16px;
+    background: #1F2937;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 0.95rem;
+    transition: all 200ms ease;
+    font-family: inherit;
+}
+
+.select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1em;
+}
+
+.input:focus,
+.select:focus {
+    outline: none;
+    border-color: #3B82F6;
+    background: #1F2937;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.input::placeholder {
+    color: #64748B;
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 16px;
+    background: #3B82F6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 200ms;
+    margin-top: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.submitBtn:hover:not(:disabled) {
+    background: #2563EB;
+}
+
+.submitBtn:active:not(:disabled) {
+    background: #1D4ED8;
+}
+
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #374151;
+}
+
+.backLink {
+    margin-top: 24px;
+    text-align: center;
+}
+
+.backLink a {
+    font-size: 0.9rem;
+    color: #6B7280;
+    text-decoration: none;
+    transition: color 200ms;
+}
+
+.backLink a:hover {
+    color: #94A3B8;
+}
+
+/* Success Message Styling */
+.successCard {
+    text-align: center;
+    padding: 60px 40px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.successTitle {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 16px;
+}
+
+.successText {
+    font-size: 1.1rem;
+    color: #94A3B8;
+    margin-bottom: 32px;
+}
+
+@media (max-width: 1024px) {
+    .container {
+        grid-template-columns: 1fr;
+        /* Stack on tablet/mobile */
+        gap: 48px;
+        max-width: 600px;
+    }
+
+    .leftPanel {
+        text-align: center;
+        padding-top: 0;
+    }
+
+    .heading {
+        font-size: 2.5rem;
+    }
+
+    .description {
+        margin: 0 auto 40px;
+    }
+
+    .benefitsList {
+        align-items: center;
+        /* Center align list items if desired, or keep left */
+        text-align: left;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .page {
+        padding: 40px 16px;
+    }
+
+    .card {
+        padding: 32px 20px;
+    }
+
+    .row {
+        grid-template-columns: 1fr;
+        /* Stack inputs on mobile */
+        gap: 20px;
+    }
+
+    .heading {
+        font-size: 2rem;
+    }
+}
+
+/* ═══ LIGHT MODE ═══ */
+[data-theme="light"] .page {
+    background: #f0f4f8;
+}
+
+[data-theme="light"] .page::before {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
+}
+
+[data-theme="light"] .page::after {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.04) 0%, transparent 70%);
+}
+
+[data-theme="light"] .leftPanel {
+    color: #1a202c;
+}
+
+[data-theme="light"] .heading {
+    background: linear-gradient(135deg, #1a202c 0%, #4a5568 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+[data-theme="light"] .description {
+    color: #718096;
+}
+
+[data-theme="light"] .benefitItem {
+    color: #2d3748;
+}
+
+[data-theme="light"] .card {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .label {
+    color: #4a5568;
+}
+
+[data-theme="light"] .input,
+[data-theme="light"] .select {
+    background: #f7fafc;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #1a202c;
+}
+
+[data-theme="light"] .input:focus,
+[data-theme="light"] .select:focus {
+    background: #ffffff;
+    border-color: #3B82F6;
+}
+
+[data-theme="light"] .input::placeholder {
+    color: #a0aec0;
+}
+
+[data-theme="light"] .submitBtn:disabled {
+    background: #e2e8f0;
+    color: #a0aec0;
+}
+
+[data-theme="light"] .backLink a {
+    color: #718096;
+}
+
+[data-theme="light"] .backLink a:hover {
+    color: #4a5568;
+}
+
+[data-theme="light"] .successTitle {
+    color: #1a202c;
+}
+
+[data-theme="light"] .successText {
+    color: #718096;
+}

@@ -1,0 +1,579 @@
+/* ══════════════════════════════
+   DEVELOPER DASHBOARD — COLLAPSIBLE SIDEBAR
+   ══════════════════════════════ */
+
+.layoutWrapper {
+    display: flex;
+    min-height: 100vh;
+    background: var(--bg-primary, #0B0F1A);
+}
+
+/* ── Sidebar ── */
+.sidebar {
+    width: 260px;
+    background: #0D1117;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.sidebarCollapsed {
+    width: 72px;
+}
+
+/* ── Header ── */
+.sidebarHeader {
+    padding: 24px 20px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 82px;
+}
+
+.sidebarLogo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+    transition: opacity 0.2s;
+}
+
+.sidebarCollapsed .sidebarLogo {
+    opacity: 0;
+    width: 0;
+}
+
+.logoMini {
+    display: none;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #3B82F6, #06B6D4);
+    border-radius: 8px;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.sidebarCollapsed .logoMini {
+    display: flex;
+}
+
+/* ── Toggle button ── */
+.collapseBtn {
+    width: 28px;
+    height: 28px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+}
+
+.collapseBtn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #E2E8F0;
+}
+
+/* ── Navigation ── */
+.nav {
+    flex: 1;
+    padding: 16px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.navSectionLabel {
+    font-size: 0.68rem;
+    font-weight: 700;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 16px 16px 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: opacity 0.2s;
+}
+
+.sidebarCollapsed .navSectionLabel {
+    opacity: 0;
+    height: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.navItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #8B95A8;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+    white-space: nowrap;
+    position: relative;
+}
+
+.navItem:hover {
+    background: rgba(255, 255, 255, 0.04);
+    color: #E2E8F0;
+}
+
+.navItemActive {
+    composes: navItem;
+    background: rgba(59, 130, 246, 0.1);
+    color: #3B82F6;
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+.navItemActive:hover {
+    background: rgba(59, 130, 246, 0.15);
+    color: #3B82F6;
+}
+
+.navIcon {
+    flex-shrink: 0;
+    width: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navLabel {
+    opacity: 1;
+    transition: opacity 0.2s ease 0.1s;
+    overflow: hidden;
+}
+
+.sidebarCollapsed .navLabel {
+    opacity: 0;
+    width: 0;
+    transition: opacity 0.15s ease;
+}
+
+/* ── Tooltip (collapsed hover) ── */
+.navItem .tooltip {
+    display: none;
+    position: absolute;
+    left: 100%;
+    top: 50%;
+    transform: translateY(-50%);
+    margin-left: 12px;
+    background: #1E293B;
+    color: #E2E8F0;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 6px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.sidebarCollapsed .navItem:hover .tooltip {
+    display: block;
+}
+
+/* ── Sidebar Footer ── */
+.sidebarFooter {
+    padding: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.userInfo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.userAvatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #06B6D4, #3B82F6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: white;
+    flex-shrink: 0;
+}
+
+.userMeta {
+    flex: 1;
+    min-width: 0;
+    opacity: 1;
+    transition: opacity 0.2s;
+}
+
+.sidebarCollapsed .userMeta {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+}
+
+.userName {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #E2E8F0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.userRole {
+    display: block;
+    font-size: 0.72rem;
+    color: #06B6D4;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+}
+
+.logoutBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.15);
+    color: #F87171;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.logoutBtn:hover {
+    background: rgba(239, 68, 68, 0.15);
+}
+
+.logoutLabel {
+    transition: opacity 0.2s;
+}
+
+.sidebarCollapsed .logoutLabel {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+}
+
+/* ── Content area ── */
+.content {
+    flex: 1;
+    margin-left: 260px;
+    min-height: 100vh;
+    overflow-y: auto;
+    transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.contentCollapsed {
+    margin-left: 72px;
+}
+
+/* ── Mobile toggle ── */
+.mobileToggle {
+    display: none;
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    z-index: 60;
+    width: 42px;
+    height: 42px;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    color: #E2E8F0;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.mobileToggle:hover {
+    background: #1F2937;
+}
+
+/* ── Overlay ── */
+.overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 40;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════ */
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 260px !important;
+        transform: translateX(-100%);
+    }
+
+    .sidebarOpen {
+        transform: translateX(0);
+    }
+
+    .sidebarCollapsed {
+        width: 260px !important;
+    }
+
+    .sidebarCollapsed .navLabel,
+    .sidebarCollapsed .userMeta,
+    .sidebarCollapsed .logoutLabel,
+    .sidebarCollapsed .navSectionLabel {
+        opacity: 1;
+        width: auto;
+        height: auto;
+        padding: 16px 16px 6px;
+    }
+
+    .sidebarCollapsed .sidebarLogo {
+        opacity: 1;
+        width: auto;
+    }
+
+    .sidebarCollapsed .logoMini {
+        display: none;
+    }
+
+    .content,
+    .contentCollapsed {
+        margin-left: 0;
+    }
+
+    .mobileToggle {
+        display: flex;
+    }
+
+    .collapseBtn {
+        display: none;
+    }
+
+    .overlayVisible {
+        display: block;
+    }
+}
+
+/* ═══ LIGHT MODE ═══ */
+[data-theme="light"] .layoutWrapper {
+    background: var(--bg-primary);
+}
+
+[data-theme="light"] .sidebar {
+    background: #ffffff;
+    border-right-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .sidebarHeader {
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .logoMini {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+}
+
+[data-theme="light"] .collapseBtn {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #718096;
+}
+
+[data-theme="light"] .collapseBtn:hover {
+    background: rgba(0, 0, 0, 0.08);
+    color: #1a202c;
+}
+
+[data-theme="light"] .navSectionLabel {
+    color: #a0aec0;
+}
+
+[data-theme="light"] .navItem {
+    color: #4a5568;
+}
+
+[data-theme="light"] .navItem:hover {
+    background: rgba(0, 0, 0, 0.04);
+    color: #1a202c;
+}
+
+[data-theme="light"] .navItemActive {
+    background: rgba(59, 130, 246, 0.08);
+    color: #3B82F6;
+    border-color: rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="light"] .navItemActive:hover {
+    background: rgba(59, 130, 246, 0.12);
+    color: #3B82F6;
+}
+
+[data-theme="light"] .navItem .tooltip {
+    background: #ffffff;
+    color: #1a202c;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .sidebarFooter {
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .userAvatar {
+    background: linear-gradient(135deg, #3B82F6, #2563EB);
+}
+
+[data-theme="light"] .userName {
+    color: #1a202c;
+}
+
+[data-theme="light"] .userRole {
+    color: #3B82F6;
+}
+
+[data-theme="light"] .logoutBtn {
+    background: rgba(239, 68, 68, 0.06);
+    border-color: rgba(239, 68, 68, 0.12);
+    color: #dc2626;
+}
+
+[data-theme="light"] .logoutBtn:hover {
+    background: rgba(239, 68, 68, 0.1);
+}
+
+[data-theme="light"] .mobileToggle {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #1a202c;
+}
+
+[data-theme="light"] .mobileToggle:hover {
+    background: #f7fafc;
+}
+
+/* ═══ Theme Toggle Switch ═══ */
+.themeToggleRow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-bottom: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 14px;
+    user-select: none;
+}
+
+.themeToggleRow:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.toggleTrack {
+    width: 42px;
+    height: 24px;
+    border-radius: 12px;
+    background: #cbd5e1;
+    position: relative;
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+}
+
+.toggleTrackDark {
+    background: #3B82F6;
+}
+
+.toggleThumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.toggleThumbDark {
+    transform: translateX(18px);
+}
+
+.themeLabel {
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: #94A3B8;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.themeIcon {
+    color: #94A3B8;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.sidebarCollapsed .themeLabel,
+.sidebarCollapsed .themeIcon {
+    opacity: 0;
+    width: 0;
+    overflow: hidden;
+}
+
+/* Light mode for theme toggle */
+[data-theme="light"] .themeToggleRow {
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .themeToggleRow:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .themeLabel {
+    color: #4a5568;
+}
+
+[data-theme="light"] .themeIcon {
+    color: #F59E0B;
+}

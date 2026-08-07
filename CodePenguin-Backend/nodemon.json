@@ -1,0 +1,13 @@
+{
+  "watch": ["**/*.js", "**/*.json", "migrations/"],
+  "ignore": [
+    "node_modules/",
+    ".env*",
+    "*.test.js",
+    "scripts/",
+    "docs/",
+    "tmp/"
+  ],
+  "ext": "js,json,sql",
+  "delay": 500
+}

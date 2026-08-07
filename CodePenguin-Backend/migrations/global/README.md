@@ -1,0 +1,9 @@
+-- ================================================================
+-- GLOBAL MIGRATION 001 (copy)
+-- NOTE: This file is the canonical location for this global migration.
+-- The original root migrations/001_global_schema.sql contains the
+-- full schema for the global DB.
+--
+-- See: migrations/001_global_schema.sql
+-- ================================================================
+-- (This file acts as an index/reference only — run the original.)

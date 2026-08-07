@@ -1,0 +1,442 @@
+.authPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #0B0F19;
+    /* Deep dark blue/black background */
+    position: relative;
+    overflow: hidden;
+}
+
+.themeToggleWrap {
+    position: absolute;
+    top: 20px;
+    right: 24px;
+    z-index: 10;
+}
+
+/* Optional background glow/blob */
+.authPage::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(91, 159, 237, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.authPage::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    right: -10%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(91, 159, 237, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.authCard {
+    width: 100%;
+    max-width: 440px;
+    background: #111827;
+    /* Dark card background */
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 48px 40px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logoSection {
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: center;
+}
+
+.authTitle {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.authSubtitle {
+    font-size: 0.95rem;
+    color: #94A3B8;
+    /* Muted text */
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.inputGroup {
+    width: 100%;
+    margin-bottom: 24px;
+    text-align: left;
+}
+
+.inputLabel {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #94A3B8;
+    margin-bottom: 8px;
+}
+
+.input {
+    width: 100%;
+    padding: 14px 16px;
+    background: #1F2937;
+    /* Input background */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    transition: all 200ms ease;
+}
+
+.input:focus {
+    outline: none;
+    border-color: #3B82F6;
+    /* Blue border on focus */
+    background: #1F2937;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+}
+
+.input::placeholder {
+    color: #4B5563;
+}
+
+.submitBtn {
+    width: 100%;
+    padding: 14px;
+    background: #3B82F6;
+    /* Primary Blue */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 200ms;
+    margin-top: 8px;
+}
+
+.submitBtn:hover:not(:disabled) {
+    background: #2563EB;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background: #374151;
+}
+
+.backLink {
+    margin-top: 32px;
+    font-size: 0.9rem;
+    color: #6B7280;
+    text-decoration: none;
+    transition: color 200ms;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.backLink:hover {
+    color: #94A3B8;
+}
+
+.error {
+    width: 100%;
+    padding: 12px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 8px;
+    color: #F87171;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.success {
+    width: 100%;
+    padding: 12px;
+    background: rgba(34, 197, 94, 0.1);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 8px;
+    color: #4ADE80;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+/* --- Role Selection Styles --- */
+.selectionContainer {
+    display: flex;
+    gap: 32px;
+    width: 100%;
+    margin-top: 16px;
+}
+
+.selectionCard {
+    flex: 1;
+    background: #1F2937;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 200ms ease;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.selectionCard:hover {
+    background: #374151;
+    border-color: #3B82F6;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+}
+
+.cardIcon {
+    margin-bottom: 20px;
+    color: #3B82F6;
+    padding: 16px;
+    background: rgba(59, 130, 246, 0.1);
+    border-radius: 50%;
+}
+
+.cardTitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.cardDesc {
+    font-size: 0.9rem;
+    color: #94A3B8;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.cardBtn {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #3B82F6;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.selectionCard:hover .cardBtn {
+    color: #60A5FA;
+}
+
+@media (max-width: 640px) {
+    .selectionContainer {
+        flex-direction: column;
+        gap: 16px;
+    }
+}
+
+/* --- Org Subdomain Badge --- */
+.orgBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    border-radius: 100px;
+    padding: 6px 16px;
+    margin-bottom: 20px;
+}
+
+.orgBadgeLabel {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #60A5FA;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+/* --- Domain hint below email input --- */
+.domainHint {
+    font-size: 0.78rem;
+    color: #6B7280;
+    margin-top: 6px;
+}
+
+[data-theme="light"] .orgBadge {
+    background: rgba(59, 130, 246, 0.08);
+    border-color: rgba(59, 130, 246, 0.2);
+}
+
+[data-theme="light"] .orgBadgeLabel {
+    color: #2563EB;
+}
+
+[data-theme="light"] .domainHint {
+    color: #9CA3AF;
+}
+
+/* --- OTP Verification Styles --- */
+
+.otpContainer {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.otpBox {
+    width: 48px;
+    height: 56px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    background: #1F2937;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    color: #ffffff;
+    transition: all 200ms;
+}
+
+.otpBox:focus {
+    outline: none;
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    transform: translateY(-2px);
+}
+
+.timerRow {
+    text-align: center;
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+    color: #94A3B8;
+}
+
+.resendBtn {
+    background: none;
+    border: none;
+    color: #3B82F6;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    font-size: inherit;
+}
+
+.resendBtn:hover {
+    text-decoration: underline;
+}
+
+/* ═══ LIGHT MODE ═══ */
+[data-theme="light"] .authPage {
+    background: #f0f4f8;
+}
+
+[data-theme="light"] .authPage::before {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.08) 0%, transparent 70%);
+}
+
+[data-theme="light"] .authPage::after {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.05) 0%, transparent 70%);
+}
+
+[data-theme="light"] .authCard {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .authTitle {
+    color: #1a202c;
+}
+
+[data-theme="light"] .authSubtitle {
+    color: #718096;
+}
+
+[data-theme="light"] .inputLabel {
+    color: #4a5568;
+}
+
+[data-theme="light"] .input {
+    background: #f7fafc;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #1a202c;
+}
+
+[data-theme="light"] .input:focus {
+    background: #ffffff;
+    border-color: #3B82F6;
+}
+
+[data-theme="light"] .input::placeholder {
+    color: #a0aec0;
+}
+
+[data-theme="light"] .submitBtn:disabled {
+    background: #e2e8f0;
+    color: #a0aec0;
+}
+
+[data-theme="light"] .backLink {
+    color: #718096;
+}
+
+[data-theme="light"] .backLink:hover {
+    color: #4a5568;
+}
+
+[data-theme="light"] .selectionCard {
+    background: #f7fafc;
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .selectionCard:hover {
+    background: #edf2f7;
+    border-color: #3B82F6;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .cardTitle {
+    color: #1a202c;
+}
+
+[data-theme="light"] .cardDesc {
+    color: #718096;
+}
+
+[data-theme="light"] .timerRow {
+    color: #718096;
+}
+
+[data-theme="light"] .otpBox {
+    background: #f7fafc;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #1a202c;
+}
+
+[data-theme="light"] .otpBox:focus {
+    border-color: #3B82F6;
+}

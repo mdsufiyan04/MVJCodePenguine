@@ -1,0 +1,1552 @@
+.section {
+    position: relative;
+    padding: 120px 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 80px;
+}
+
+/* ══════════════════════════════
+   HEADER (LEFT-ALIGNED)
+   ══════════════════════════════ */
+.header {
+    margin-bottom: 60px;
+}
+
+.heading {
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+}
+
+.underline {
+    height: 3px;
+    background: #5B9FED;
+    border-radius: 2px;
+    margin-bottom: 16px;
+}
+
+.subheading {
+    font-size: 18px;
+    color: rgba(255, 255, 255, 0.7);
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+/* ══════════════════════════════
+   ASYMMETRIC BENTO GRID
+   ══════════════════════════════ */
+.bentoGrid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    grid-template-areas:
+        "f1 f1 f1 f1 f1 f1 f1 f2 f2 f2 f2 f2"
+        "f3 f3 f3 f3 f3 f4 f4 f4 f4 f4 f4 f4"
+        "f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5 f5";
+}
+
+.feature {
+    padding: 40px;
+    border-radius: 16px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Feature 1: Role-Based (7 cols × 450px) */
+.feature1 {
+    grid-area: f1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(8px);
+    align-self: start;
+}
+
+.feature1:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Feature 2: Question Engine (5 cols × 450px) */
+.feature2 {
+    grid-area: f2;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(8px);
+    align-self: start;
+}
+
+.feature2:hover {
+    transform: scale(1.01);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Feature 3: Secure Coding (5 cols × 380px) */
+.feature3 {
+    grid-area: f3;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(8px);
+    height: 580px;
+    overflow: hidden;
+}
+
+.feature3:hover {
+    transform: scale(1.01);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Feature 4: Companies (7 cols × 380px) */
+.feature4 {
+    grid-area: f4;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(8px);
+    height: 580px;
+    overflow: hidden;
+}
+
+.feature4:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Feature 5: Analytics (12 cols × 500px - FULL WIDTH) */
+.feature5 {
+    grid-area: f5;
+    min-height: 500px;
+    background: transparent;
+    padding: 60px 40px;
+}
+
+.feature5:hover {
+    transform: scale(1.02);
+}
+
+/* ══════════════════════════════
+   FEATURE 1: ROLE-BASED
+   ══════════════════════════════ */
+.roleBasedFeature {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.featureIconLarge {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: rgba(91, 159, 237, 0.1);
+    border: 2px solid rgba(91, 159, 237, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5B9FED;
+}
+
+.featureHeadingLarge {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.featureHeadingMedium {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin: 16px 0 12px 0;
+}
+
+.featureHeadingFull {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.featureDesc {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    max-width: 100%;
+}
+
+.featureDescCenter {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.6;
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 24px auto;
+}
+
+.featureIconMedium {
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #5B9FED;
+    background: rgba(91, 159, 237, 0.1);
+    border: 1px solid rgba(91, 159, 237, 0.2);
+}
+
+.feature3 .featureIconMedium {
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.2);
+}
+
+.feature4 .featureIconMedium {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.2);
+}
+
+/* Role Cards Grid */
+.roleGrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.roleCard {
+    background: rgba(26, 31, 46, 0.5);
+    border: 1px solid rgba(91, 159, 237, 0.2);
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.roleCard svg {
+    color: #5B9FED;
+    transition: transform 0.3s;
+    width: 24px;
+    height: 24px;
+}
+
+.roleCard:hover {
+    transform: translateY(-2px);
+    border-color: rgba(91, 159, 237, 0.5);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.roleCard:hover svg {
+    transform: scale(1.05);
+}
+
+.roleCardSelected {
+    background: rgba(91, 159, 237, 0.1);
+    border-color: #5B9FED;
+    box-shadow: 0 0 0 1px #5B9FED;
+    /* Clean border focus instead of glow */
+    transform: scale(1.02);
+}
+
+.roleName {
+    font-size: 12px;
+    font-weight: 600;
+    color: #fff;
+    text-align: center;
+}
+
+.roleHoverText {
+    position: absolute;
+    bottom: 8px;
+    font-size: 12px;
+    color: #5B9FED;
+    font-weight: 600;
+}
+
+/* Role Preview */
+.rolePreview {
+    background: rgba(91, 159, 237, 0.05);
+    border: 1px solid rgba(91, 159, 237, 0.15);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.previewPath {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.pathNode {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #5B9FED;
+    box-shadow: 0 0 8px rgba(91, 159, 237, 0.5);
+}
+
+.pathLine {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, #5B9FED 0%, rgba(91, 159, 237, 0.3) 100%);
+}
+
+.previewText {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+    margin: 0;
+}
+
+/* Badge */
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 14px;
+    background: rgba(91, 159, 237, 0.1);
+    border: 1px solid rgba(91, 159, 237, 0.3);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5B9FED;
+    margin-top: auto;
+}
+
+.feature3 .badge {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.3);
+    color: #10b981;
+}
+
+.feature4 .badge {
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #f59e0b;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════ */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 40px;
+    }
+
+    .bentoGrid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "f1 f1"
+            "f2 f3"
+            "f4 f4"
+            "f5 f5";
+    }
+
+    .feature1,
+    .feature2,
+    .feature3,
+    .feature4 {
+        min-height: 400px;
+    }
+
+    .roleGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 80px 0;
+    }
+
+    .container {
+        padding: 0 20px;
+    }
+
+    .heading {
+        font-size: 32px;
+    }
+
+    .subheading {
+        font-size: 16px;
+    }
+
+    .bentoGrid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "f1"
+            "f2"
+            "f3"
+            "f4"
+            "f5";
+        gap: 20px;
+    }
+
+    .feature {
+        padding: 28px;
+    }
+
+    .feature1 {
+        min-height: 480px;
+    }
+
+    .feature2,
+    .feature3 {
+        min-height: 400px;
+    }
+
+    .feature4 {
+        min-height: 420px;
+    }
+
+    .feature5 {
+        min-height: 700px;
+    }
+
+    .featureHeadingLarge {
+        font-size: 24px;
+    }
+
+    .featureHeadingMedium {
+        font-size: 20px;
+    }
+
+    .featureHeadingFull {
+        font-size: 26px;
+    }
+
+    .roleGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .roleCard {
+        padding: 16px;
+    }
+
+    .roleCard svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .roleName {
+        font-size: 12px;
+    }
+}
+
+/* ══════════════════════════════
+   FEATURE 2: QUESTION ENGINE
+   ══════════════════════════════ */
+.questionEngineFeature {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.tabBar {
+    display: flex;
+    gap: 2px;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px;
+    border-radius: 8px 8px 0 0;
+    border-bottom: 1px solid rgba(91, 159, 237, 0.2);
+    overflow: hidden;
+}
+
+.tab {
+    padding: 6px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.tab:hover {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tabActive {
+    color: #5B9FED;
+    background: rgba(91, 159, 237, 0.1);
+    border-bottom: 2px solid #5B9FED;
+}
+
+.tabContent {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 16px 20px;
+    border-radius: 0 0 8px 8px;
+    min-height: 70px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.codePreview {
+    margin: 0;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #a9b7c6;
+    line-height: 1.6;
+}
+
+.codePreview code {
+    color: #a9b7c6;
+}
+
+.bugMarker {
+    color: #ff9800;
+    font-size: 16px;
+    margin-left: 8px;
+}
+
+.mcqPreview {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.mcqOption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.radio {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(91, 159, 237, 0.5);
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.sqlPreview {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sqlTable {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    padding: 12px;
+}
+
+.sqlRow {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #5B9FED;
+}
+
+.sqlQuery {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    color: #a9b7c6;
+}
+
+.textAreaPreview {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    padding: 16px;
+    min-height: 80px;
+}
+
+.textAreaPlaceholder {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 14px;
+}
+
+.aptitudePreview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 60px;
+}
+
+.equation {
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.9);
+    font-style: italic;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* ══════════════════════════════
+   FEATURE 3: SECURE CODING
+   ══════════════════════════════ */
+.secureCodingFeature {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.terminal {
+    background: #1e1e1e;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+.terminalHeader {
+    background: #2d2d2d;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.terminalButtons {
+    display: flex;
+    gap: 6px;
+}
+
+.terminalButton {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.terminalTitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    font-family: 'Courier New', monospace;
+}
+
+.terminalBody {
+    padding: 16px;
+    min-height: 120px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+}
+
+.terminalLine {
+    color: #4ade80;
+    line-height: 1.8;
+}
+
+.capabilityBadges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+}
+
+.capabilityBadge {
+    padding: 6px 12px;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #10b981;
+}
+
+/* ══════════════════════════════
+   FEATURE 4: COMPANY PROFILES
+   ══════════════════════════════ */
+.companyProfilesFeature {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.companyGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 8px;
+    flex: 1;
+}
+
+.companyLogo {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px 4px;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+.companyLogo:hover {
+    transform: scale(1.08);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(91, 159, 237, 0.3);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.companyLogoPulsing {
+    animation: pulse 1s ease-in-out;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+        box-shadow: 0 0 20px rgba(245, 158, 11, 0.4);
+    }
+}
+
+.companyName {
+    font-size: 10px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.companyLogoImg {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+}
+
+.companyTooltip {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(26, 31, 46, 0.98);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.9);
+    white-space: nowrap;
+    z-index: 10;
+}
+
+.companyFooter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.updateBadge {
+    padding: 4px 10px;
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #f59e0b;
+}
+
+/* ══════════════════════════════
+   FEATURE 5: ANALYTICS DASHBOARDS
+   ══════════════════════════════ */
+.analyticsDashboardsFeature {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 40px;
+    margin-top: 32px;
+}
+
+/* Dashboard preview body — 2-panel layout */
+.dashboardBody {
+    display: flex;
+    gap: 0;
+    padding: 20px;
+}
+
+.dashboardBodyDivider {
+    width: 1px;
+    margin: 0 18px;
+    align-self: stretch;
+    flex-shrink: 0;
+}
+
+.dashboardLeft,
+.dashboardRight {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.dashboardHeader {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboardIcon {
+    color: #5B9FED;
+}
+
+.dashboardTitle {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+}
+
+.gaugeContainer {
+    display: flex;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.gauge {
+    width: 200px;
+    height: 200px;
+}
+
+.metricCards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.metricCard {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.metricLabel {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+
+.metricValue {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.trendUp {
+    color: #10b981;
+}
+
+.companyLogos {
+    display: flex;
+    gap: 6px;
+}
+
+.checkIcon {
+    color: #10b981;
+}
+
+.weakTopic {
+    padding: 4px 10px;
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #ef4444;
+}
+
+.miniChart {
+    width: 60px;
+    height: 30px;
+}
+
+.dashboardDivider {
+    width: 1px;
+    background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.1) 50%, transparent 100%);
+}
+
+.barChartContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.barChart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 150px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    padding: 16px;
+    gap: 12px;
+}
+
+.bar {
+    flex: 1;
+    border-radius: 4px 4px 0 0;
+    transition: all 0.3s;
+}
+
+.barLabels {
+    display: flex;
+    justify-content: space-around;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.roleWiseBars {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.roleBar {
+    display: grid;
+    grid-template-columns: 80px 1fr 50px;
+    align-items: center;
+    gap: 12px;
+}
+
+.roleLabel {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.roleBarTrack {
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.roleBarFill {
+    height: 100%;
+    border-radius: 4px;
+}
+
+.rolePercent {
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.8);
+    text-align: right;
+}
+
+.companyAnalytics {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.analyticsLabel {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.companyList {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.companyItem {
+    padding: 10px 14px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* ══════════════════════════════
+   RESPONSIVE
+   ══════════════════════════════ */
+@media (max-width: 1024px) {
+    .container {
+        padding: 0 40px;
+
+    }
+
+    .bentoGrid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "f1 f1"
+            "f2 f3"
+            "f4 f4"
+            "f5 f5";
+    }
+
+    .feature1,
+    .feature2,
+    .feature3,
+    .feature4 {
+        min-height: 400px;
+    }
+
+    .roleGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .companyGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 80px 0;
+    }
+
+    .container {
+        padding: 0 20px;
+    }
+
+    .heading {
+        font-size: 32px;
+    }
+
+    .subheading {
+        font-size: 16px;
+    }
+
+    .bentoGrid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "f1"
+            "f2"
+            "f3"
+            "f4"
+            "f5";
+        gap: 20px;
+    }
+
+    .feature {
+        padding: 28px;
+    }
+
+    .feature1 {
+        min-height: 480px;
+    }
+
+    .feature2,
+    .feature3 {
+        min-height: 400px;
+    }
+
+    .feature4 {
+        min-height: 420px;
+    }
+
+    .feature5 {
+        min-height: 700px;
+    }
+
+    .featureHeadingLarge {
+        font-size: 24px;
+    }
+
+    .featureHeadingMedium {
+        font-size: 20px;
+    }
+
+    .featureHeadingFull {
+        font-size: 26px;
+    }
+
+    .roleGrid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .roleCard {
+        padding: 16px;
+    }
+
+
+    .roleCard svg {
+        width: 24px;
+        height: 24px;
+    }
+
+    .roleName {
+        font-size: 12px;
+    }
+
+    .tabBar {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+    }
+
+    .tab {
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+
+    .companyGrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+    }
+
+    .companyName {
+        font-size: 12px;
+
+    }
+}
+
+@media (max-width: 640px) {
+    .block {
+        padding: 24px 16px;
+    }
+
+    .blockIcon {
+        width: 48px;
+        height: 48px;
+    }
+
+    .blockTitle {
+        font-size: 1.05rem;
+    }
+
+    .tag {
+        padding: 6px 12px;
+        font-size: 0.82rem;
+    }
+}
+
+/* ═══ LIGHT MODE ═══ */
+[data-theme="light"] .heading {
+    color: #1a202c;
+}
+
+[data-theme="light"] .subheading {
+    color: #4a5568;
+}
+
+[data-theme="light"] .feature1 {
+    background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+}
+
+[data-theme="light"] .feature2,
+[data-theme="light"] .feature3,
+[data-theme="light"] .feature4 {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .feature2:hover,
+[data-theme="light"] .feature3:hover,
+[data-theme="light"] .feature4:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .featureHeadingLarge,
+[data-theme="light"] .featureHeadingMedium,
+[data-theme="light"] .featureHeadingFull {
+    color: #1a202c;
+}
+
+[data-theme="light"] .featureDesc,
+[data-theme="light"] .featureDescCenter {
+    color: #4a5568;
+}
+
+[data-theme="light"] .roleCard {
+    background: rgba(0, 0, 0, 0.03);
+    border-color: rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="light"] .roleCard:hover {
+    background: rgba(59, 130, 246, 0.05);
+}
+
+[data-theme="light"] .roleName {
+    color: #1a202c;
+}
+
+[data-theme="light"] .rolePreview {
+    background: rgba(59, 130, 246, 0.04);
+    border-color: rgba(59, 130, 246, 0.12);
+}
+
+[data-theme="light"] .previewText {
+    color: #4a5568;
+}
+
+[data-theme="light"] .tabBar {
+    background: rgba(0, 0, 0, 0.04);
+    border-bottom-color: rgba(59, 130, 246, 0.15);
+}
+
+[data-theme="light"] .tab {
+    color: #718096;
+}
+
+[data-theme="light"] .tab:hover {
+    color: #1a202c;
+    background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .tabContent {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .codePreview,
+[data-theme="light"] .codePreview code {
+    color: #4a5568;
+}
+
+[data-theme="light"] .mcqOption {
+    color: #2d3748;
+}
+
+[data-theme="light"] .terminal {
+    background: #f7fafc;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] .terminalHeader {
+    background: #edf2f7;
+}
+
+[data-theme="light"] .terminalTitle {
+    color: #718096;
+}
+
+[data-theme="light"] .companyLogo {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .companyLogo:hover {
+    background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .companyName {
+    color: #4a5568;
+}
+
+[data-theme="light"] .companyTooltip {
+    background: #ffffff;
+    border-color: rgba(245, 158, 11, 0.3);
+    color: #2d3748;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .companyFooter {
+    color: #718096;
+}
+
+[data-theme="light"] .textAreaPreview {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .textAreaPlaceholder {
+    color: #a0aec0;
+}
+
+[data-theme="light"] .equation {
+    color: #2d3748;
+}
+
+[data-theme="light"] .sqlTable {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .sqlQuery {
+    color: #4a5568;
+}
+
+/* ═══ LIGHT MODE: Analytics Dashboard ═══ */
+[data-theme="light"] .dashboardTitle {
+    color: #1a202c;
+}
+
+[data-theme="light"] .metricCard {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .metricLabel {
+    color: #718096;
+}
+
+[data-theme="light"] .metricValue {
+    color: #1a202c;
+}
+
+[data-theme="light"] .barChart {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+[data-theme="light"] .barLabels {
+    color: #4a5568;
+}
+
+[data-theme="light"] .roleLabel {
+    color: #2d3748;
+}
+
+[data-theme="light"] .rolePercent {
+    color: #2d3748;
+}
+
+[data-theme="light"] .roleBarTrack {
+    background: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .analyticsLabel {
+    color: #4a5568;
+}
+
+[data-theme="light"] .companyItem {
+    background: rgba(0, 0, 0, 0.02);
+    border-color: rgba(0, 0, 0, 0.08);
+    color: #2d3748;
+}
+
+[data-theme="light"] .dashboardDivider {
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, transparent 100%);
+}
+
+[data-theme="light"] .terminalLine {
+    color: #059669;
+}
+
+/* ══════════════════════════════
+   RESPONSIVE: TABLET (≤ 1024px)
+   ══════════════════════════════ */
+@media (max-width: 1024px) {
+    .section {
+        padding: 80px 0;
+    }
+
+    .container {
+        padding: 0 40px;
+    }
+
+    .bentoGrid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "f1 f2"
+            "f3 f4"
+            "f5 f5";
+        gap: 16px;
+    }
+
+    .feature3,
+    .feature4 {
+        height: auto;
+        min-height: 380px;
+    }
+
+    .feature5 {
+        min-height: auto;
+    }
+
+    .feature {
+        padding: 28px;
+    }
+
+    .featureHeadingLarge {
+        font-size: 22px;
+    }
+
+    .featureHeadingMedium {
+        font-size: 20px;
+    }
+
+    .featureHeadingFull {
+        font-size: 26px;
+    }
+
+    .heading {
+        font-size: 30px;
+    }
+}
+
+/* ══════════════════════════════
+   RESPONSIVE: MOBILE (≤ 768px)
+   ══════════════════════════════ */
+@media (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
+    .container {
+        padding: 0 20px;
+    }
+
+    .header {
+        margin-bottom: 36px;
+    }
+
+    .heading {
+        font-size: 26px;
+    }
+
+    .subheading {
+        font-size: 15px;
+    }
+
+    .bentoGrid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "f1"
+            "f2"
+            "f3"
+            "f4"
+            "f5";
+        gap: 16px;
+    }
+
+    .feature {
+        padding: 24px;
+        overflow: hidden;
+    }
+
+    .feature3,
+    .feature4 {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+
+    .feature5 {
+        padding: 32px 20px;
+    }
+
+    .featureHeadingLarge {
+        font-size: 20px;
+    }
+
+    .featureHeadingMedium {
+        font-size: 18px;
+    }
+
+    .featureHeadingFull {
+        font-size: 22px;
+    }
+
+    .featureDesc,
+    .featureDescCenter {
+        font-size: 14px;
+    }
+
+    .featureIconLarge {
+        width: 60px;
+        height: 60px;
+    }
+
+    .featureIconMedium {
+        width: 54px;
+        height: 54px;
+    }
+
+    /* Stack dashboard panels vertically on mobile */
+    .dashboardBody {
+        flex-direction: column;
+        padding: 16px;
+        gap: 0;
+    }
+
+    .dashboardBodyDivider {
+        width: 100% !important;
+        height: 1px;
+        margin: 16px 0;
+    }
+}
+
+/* ══════════════════════════════
+   RESPONSIVE: SMALL MOBILE (≤ 480px)
+   ══════════════════════════════ */
+@media (max-width: 480px) {
+    .section {
+        padding: 48px 0;
+    }
+
+    .container {
+        padding: 0 16px;
+    }
+
+    .heading {
+        font-size: 22px;
+    }
+
+    .subheading {
+        font-size: 14px;
+    }
+
+    .feature {
+        padding: 20px;
+    }
+
+    .featureHeadingLarge {
+        font-size: 18px;
+    }
+
+    .featureHeadingMedium {
+        font-size: 16px;
+    }
+
+    .featureHeadingFull {
+        font-size: 20px;
+    }
+
+    .featureDesc,
+    .featureDescCenter {
+        font-size: 13px;
+    }
+
+    /* Tighter spacing on small mobile */
+    .dashboardBody {
+        padding: 12px;
+    }
+
+    .dashboardBodyDivider {
+        margin: 12px 0;
+    }
+}
